@@ -83,11 +83,25 @@ git clone https://github.com/Thitic9203/helix /tmp/helix-install
 
 ## Architecture
 
+### Main Pipeline (`/helix full`)
+
 ```
 analyze → plan → execute → bug-fix ×3 → test → deploy → review
 ```
 
-Each phase is a standalone skill. Run the full pipeline or jump directly into any phase.
+### Test Phase — Functional Pipeline
+
+```
+unit → integration → E2E → security → contract → a11y → visual
+```
+
+### Test Phase — Performance Pipeline (run separately via `/helix test-perf`)
+
+```
+load → stress → soak → db → frontend → profile
+```
+
+Each phase is a standalone skill — run the full pipeline or jump directly into any phase. The performance pipeline requires a running environment and is not part of `/helix full`; run it when validating capacity, investigating a regression, or profiling a confirmed issue.
 
 ---
 
