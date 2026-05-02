@@ -18,6 +18,9 @@ Helix is composed of 12 individual skills. Each skill is a `SKILL.md` file with 
 | `test-e2e` | `/helix test-e2e` | E2E tests via Playwright |
 | `test-perf` | `/helix test-perf` | Performance tests (k6/autocannon/locust) |
 | `test-security` | `/helix test-security` | Security audit (OWASP + static analysis) |
+| `test-contract` | `/helix test-contract` | API contract tests (Pact) |
+| `test-a11y` | `/helix test-a11y` | Accessibility (WCAG 2.1 via axe-core) |
+| `test-visual` | `/helix test-visual` | Visual regression (Playwright snapshots) |
 | `deploy` | `/helix deploy` | Staging-first deployment + verification |
 | `review` | `/helix review` | Code review + security audit |
 

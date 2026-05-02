@@ -152,3 +152,78 @@ p95 < 500ms | p99 < 1000ms | error rate < 1%
 | Low | Open issue for later |
 
 > Knowledge file: `owasp-checklist.md` — OWASP Top 10 checklists, grep patterns for secrets, severity guide
+
+---
+
+## `/helix test-contract` (Pact)
+
+**What it tests:** API shape agreements between services — verifies that provider APIs return exactly what consumers expect.
+
+**Best for:** Microservices, separate frontend/backend repos, mobile apps calling an API.
+
+**Key concept:** Consumer writes what it needs → generates a Pact file → Provider verifies it can deliver.
+
+**Tools:** `@pact-foundation/pact` (Node/TS), `pact-python` — both free.
+
+**Asks before starting:**
+```
+มี Pact Broker แล้วไหม?
+→ ใช่: ใช้ broker URL
+→ ไม่: ใช้ local pact files ก่อนได้
+```
+
+**Run commands:**
+```bash
+npx jest tests/contract/consumer/   # generates pact files
+npx jest tests/contract/provider/   # verifies against real API
+```
+
+> Knowledge file: `contract-patterns.md` — Pact concepts, matcher types, state handlers, CI integration
+
+---
+
+## `/helix test-a11y` (Accessibility)
+
+**What it tests:** WCAG 2.1 AA compliance — color contrast, missing labels, keyboard navigation, heading order, and more.
+
+**Tools:** `@axe-core/playwright` (free, built on top of Playwright)
+
+**Requires Playwright** — if not installed, Helix asks before downloading browser binaries (~250MB).
+
+**Scans:** Every important page/route at the WCAG 2.1 AA level.
+
+**Severity levels:** `critical` → fix before merge, `serious` → fix this sprint, `moderate` → next sprint, `minor` → as time allows.
+
+**Run command:**
+```bash
+npx playwright test tests/a11y/ --reporter=html
+```
+
+> Knowledge file: `a11y-patterns.md` — WCAG rules, common violations with fixes, axe violation structure, ARIA quick reference
+
+---
+
+## `/helix test-visual` (Visual Regression)
+
+**What it tests:** Whether the UI looks the same as the approved baseline — catches CSS regressions, layout shifts, font changes, broken spacing.
+
+**Tools:** Playwright built-in snapshot comparison — **no extra install needed**.
+
+**First run:** generates baseline screenshots → commit them → future runs compare against baseline.
+
+**Run commands:**
+```bash
+# First run — generate baselines
+npx playwright test tests/visual/ --update-snapshots
+git add tests/visual/snapshots/ && git commit -m "test: add visual baselines"
+
+# Subsequent runs — compare
+npx playwright test tests/visual/ --reporter=html
+npx playwright show-report
+```
+
+**When diff is found:**
+- Intentional change → `--update-snapshots` → commit new baseline
+- Unintentional → find root cause → fix code → re-run
+
+> Knowledge file: `visual-patterns.md` — snapshot strategy, dynamic content handling, threshold config, CI integration, false positive prevention

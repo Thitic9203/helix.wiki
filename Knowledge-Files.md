@@ -70,6 +70,24 @@ They encode domain knowledge that makes each skill smarter without requiring sep
 |------|---------|
 | `owasp-checklist.md` | OWASP Top 10 item-by-item checklists, grep patterns for secrets, scan tool commands, severity classification, `SECURITY_SCAN.md` template |
 
+### `skills/test-contract/`
+
+| File | Contents |
+|------|---------|
+| `contract-patterns.md` | Pact concepts, matcher types (like/eachLike/regex), state handlers, CI integration, common failures |
+
+### `skills/test-a11y/`
+
+| File | Contents |
+|------|---------|
+| `a11y-patterns.md` | WCAG 2.1 levels, top 7 violations with fixes, sr-only pattern, ARIA quick reference, axe violation structure |
+
+### `skills/test-visual/`
+
+| File | Contents |
+|------|---------|
+| `visual-patterns.md` | Snapshot strategy, dynamic content handling, threshold config, update workflow, CI integration, false positive prevention |
+
 ### `skills/deploy/`
 
 | File | Contents |
