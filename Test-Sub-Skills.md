@@ -5,6 +5,12 @@
 Test types are classified per **ISO/IEC 25010 (SQuaRE)** and **ISTQB CTFL v4.0**.  
 **Always run Tier 1 (Functional) first — if functional tests fail, non-functional results are meaningless.**
 
+| Tier | ISO 25010 Characteristic | Skills |
+|------|--------------------------|--------|
+| **Tier 1 — Functional** | Functional Suitability | `unit` → `integration` → `contract` → `e2e` |
+| **Tier 2 — Non-Functional Quality** | Security · Usability | `security` → `a11y` → `visual` |
+| **Tier 3 — Non-Functional Performance** | Performance Efficiency | `perf-load` → `perf-stress` → `perf-soak` → `perf-db` → `perf-frontend` → `perf-profile` |
+
 ---
 
 ## Tier 1 — Functional Testing
