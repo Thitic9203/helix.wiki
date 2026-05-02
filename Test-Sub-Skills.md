@@ -42,6 +42,35 @@ test-perf-load → test-perf-stress → test-perf-soak → test-perf-db → test
 
 ---
 
+## CI Pipeline — When to Run Each Test Type
+
+Not every test should run on every commit. Match test frequency to cost and feedback value:
+
+| CI Stage | Trigger | Tests to Run | Target Time |
+|----------|---------|-------------|-------------|
+| **Pre-commit** (local hook) | Every `git commit` | unit only | < 30s |
+| **Pull request opened** | Every PR push | unit + integration + security | < 5 min |
+| **Pre-merge to main** | Before merging | + e2e + contract + a11y | < 15 min |
+| **Pre-deploy to staging** | Before staging deploy | + visual regression | < 20 min |
+| **Weekly / scheduled** | Cron | full performance pipeline | 60–120 min |
+
+**Rationale:** Performance tests (load, stress, soak) are expensive and require a running environment — they don't belong in PR pipelines. Visual regression tests produce false positives on font-rendering differences between OS environments; run them in CI with a fixed Docker image.
+
+---
+
+## Coverage Targets
+
+| Code Area | Unit Test Target | Integration Test Target |
+|-----------|:---------------:|:-----------------------:|
+| Business logic / pure functions | **≥ 90%** | n/a |
+| API handlers / controllers | **≥ 80%** | **≥ 70%** |
+| UI components | **≥ 70%** | n/a |
+| Infrastructure / config | Skip | Skip |
+
+Coverage is a *floor*, not a goal. 100% coverage with no assertions is meaningless.
+
+---
+
 ## Common Rules (All Test Sub-Skills)
 
 1. **Never mark a test as passed without fixing the actual issue**

@@ -57,6 +57,76 @@ Unit tests should be the largest layer. They're the cheapest to run and maintain
 ### Mock Discipline
 Mocks are used only at **system boundaries** (database, external HTTP, file system). Business logic should be testable without mocks. Over-mocking leads to tests that pass but hide real integration bugs.
 
+### Test Doubles — Choosing the Right Tool
+"Mock" is a generic term but there are four distinct types of test doubles (xUnit Test Patterns, Meszaros). Choosing the wrong one makes tests brittle:
+
+| Double | What It Does | When to Use |
+|--------|-------------|-------------|
+| **Stub** | Returns canned values, never asserts | Isolate code from external data sources |
+| **Mock** | Verifies specific calls were made | Assert that a side effect *happened* (e.g. email was sent) |
+| **Fake** | Working implementation, simplified | Replace a DB with an in-memory map; replace an API with a local stub server |
+| **Spy** | Wraps a real object, records calls | Observe production code without replacing its behavior |
+
+**Common mistake:** using a Mock when a Stub is needed. If your test fails when the implementation changes but the *behavior* didn't change — you have a Mock where a Stub belongs.
+
+### Frontend Components (React / Vue / Angular)
+UI components need their own testing approach — a middle layer between pure unit tests and full E2E:
+
+```typescript
+// React Testing Library — renders component, tests user interaction
+// No real browser needed; tests DOM behavior
+import { render, screen, fireEvent } from '@testing-library/react';
+
+test('submit button is disabled when form is empty', () => {
+  render(<ContactForm />);
+  expect(screen.getByRole('button', { name: /submit/i })).toBeDisabled();
+});
+```
+
+| Tool | Framework | Install |
+|------|-----------|---------|
+| [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) | React | `npm i -D @testing-library/react` |
+| [Vue Test Utils](https://test-utils.vuejs.org/) | Vue | `npm i -D @vue/test-utils` |
+| Angular TestBed | Angular | Built-in |
+
+**Selector philosophy** matches E2E: `getByRole` > `getByLabelText` > `getByTestId` > never query by CSS class.
+
+---
+
+## Coverage Targets
+
+Coverage percentage without a target is just a number. These thresholds balance confidence with maintenance cost:
+
+| Code Area | Target | Why |
+|-----------|--------|-----|
+| Business logic / pure functions | **≥ 90%** | Highest ROI — easy to test, highest risk if wrong |
+| API handlers / controllers | **≥ 80%** | Medium complexity; integration tests fill the rest |
+| UI components | **≥ 70%** | E2E and visual tests cover the remainder |
+| Infrastructure / config / migrations | **Skip** | Framework code — testing it tests the framework, not your logic |
+
+**Important:** 100% coverage does not mean tests are good. A test that hits a line but never asserts anything still counts as covered. Use coverage as a *floor*, not a goal.
+
+---
+
+## Going Further: Mutation Testing
+
+Coverage tells you *which lines were executed*. Mutation testing tells you *whether your tests actually catch bugs*.
+
+Tools like [Stryker](https://stryker-mutator.io/) (JS/TS) and [mutmut](https://github.com/boxed/mutmut) (Python) make small code mutations (flip `>` to `>=`, change `true` to `false`, delete a `return`) and run the test suite. If tests still pass after a mutation — the tests don't actually verify that behavior.
+
+```bash
+# Stryker for JavaScript/TypeScript
+npm i -D @stryker-mutator/core @stryker-mutator/jest-runner
+npx stryker run
+
+# mutmut for Python
+pip install mutmut
+mutmut run
+mutmut results
+```
+
+Run mutation testing on your most critical business logic modules — not the whole codebase (it's slow). A **mutation score of 70%+** on business-critical code indicates a healthy test suite.
+
 ---
 
 ## Framework Detection & Setup

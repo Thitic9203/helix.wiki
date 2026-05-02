@@ -67,6 +67,36 @@ Never run integration tests against a development or production database.
 | Event handlers | Message published, consumer processes it, state changes |
 | External APIs | HTTP contract fulfilled, error handling for 4xx/5xx |
 
+### Test Data Strategy
+How you create and manage test data is as important as the tests themselves. Choose the right pattern per scenario:
+
+| Pattern | How It Works | Best For |
+|---------|-------------|---------|
+| **Transaction rollback** | Wrap test in transaction, rollback after | DB state tests — fastest, cleanest |
+| **Factory functions** | `createUser({ email: 'test@example.com' })` returns a DB record | Complex entity graphs with defaults |
+| **Fixtures (static)** | JSON/SQL files seeded before a test suite | Read-only reference data (countries, roles) |
+| **In-memory fake** | Replace real DB with `Map`-based implementation | Unit tests that need DB-like behavior |
+
+**Factory function example:**
+```typescript
+// tests/factories/user.ts
+export async function createUser(overrides: Partial<User> = {}) {
+  return db.users.create({
+    email: `user-${Date.now()}@test.com`,
+    role: 'member',
+    ...overrides,
+  });
+}
+
+// In tests:
+const admin = await createUser({ role: 'admin' });
+const guest = await createUser({ email: 'guest@test.com' });
+```
+
+**`beforeAll` vs `beforeEach`:**
+- `beforeAll` + static fixtures → read-only reference data that tests don't mutate
+- `beforeEach` + factory + rollback → per-test isolation for anything that writes
+
 ---
 
 ## Run Commands
