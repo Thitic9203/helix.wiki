@@ -12,7 +12,8 @@ Skills follow the [agentskills.io](https://agentskills.io/specification) open fo
 
 ### Claude Code
 ```bash
-claude plugins install helix@https://github.com/Thitic9203/helix
+claude plugin marketplace add Thitic9203/helix
+claude plugin install helix
 ```
 
 ### Other platforms
