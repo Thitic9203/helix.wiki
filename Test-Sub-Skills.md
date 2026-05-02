@@ -100,13 +100,34 @@ npx playwright show-report
 
 ---
 
-## `/helix test-perf`
+## `/helix test-perf` (Orchestrator)
 
-**What it tests:** Response time (p50/p95/p99), throughput, error rate under load.
+Routes to the right performance sub-skill. Run `/helix test-perf` to get a menu, or invoke any sub-skill directly.
 
-**Rule:** Thresholds must be defined *before* any test runs. No thresholds = no test.
+**Recommended pipeline order:**
+```
+load → stress → soak → db → frontend → profile
+```
 
-**Free tools only:**
+**Quick decision guide:**
+
+| Situation | Start with |
+|-----------|-----------|
+| API is slow, don't know why | `test-perf-load` → `test-perf-db` → `test-perf-profile` |
+| Memory grows in production | `test-perf-soak` → `test-perf-profile` |
+| Want to know capacity limits | `test-perf-load` → `test-perf-stress` |
+| Web page feels slow / SEO | `test-perf-frontend` |
+| Added a new DB index | `test-perf-db` → `test-perf-load` |
+
+> Rule: Never recommend paid perf tools (k6 Cloud, BlazeMeter) without a cost estimate + user approval.
+
+---
+
+## `/helix test-perf-load`
+
+**What it tests:** p95/p99 response time and throughput at expected concurrent users — your baseline validation before release.
+
+**Free tools:**
 
 | Tool | Best for | Install |
 |------|---------|---------|
@@ -115,14 +136,96 @@ npx playwright show-report
 | locust | Python projects | `pip install locust` |
 | ab | Quick spot-checks | pre-installed macOS |
 
-**If test results require infrastructure scaling** — Helix stops, estimates cost, and waits for approval before suggesting any paid solution.
-
-**Standard threshold template:**
+**Default thresholds:**
 ```
 p95 < 500ms | p99 < 1000ms | error rate < 1%
 ```
 
-> Knowledge file: `perf-thresholds.md` — threshold guidelines, k6/locust templates, bottleneck patterns
+> Knowledge file: `load-patterns.md` — threshold matrix by app type, k6/locust templates, bottleneck signals
+
+---
+
+## `/helix test-perf-stress`
+
+**What it tests:** What happens when you push past expected load — finds the breaking point and verifies the system recovers fully afterward.
+
+**Requires:** Load test results first (needs a baseline to multiply).
+
+**Ramp profile:** baseline → 2× → 5× → 10× → 0 (recovery) → baseline (verify)
+
+**Documents:** Max safe concurrent users, breaking point, recovery time — saved to `RISK_REGISTER.md`.
+
+> Knowledge file: `stress-patterns.md` — ramp strategies, breaking point signals, recovery checklist
+
+---
+
+## `/helix test-perf-soak`
+
+**What it tests:** Memory leaks, connection pool exhaustion, and gradual performance degradation — the class of bugs that only appear after an app runs for 30+ minutes.
+
+**Run duration:** 30 min minimum, 60 min ideal.
+
+**Monitors:** Heap size, DB connection count, p95 latency drift, file descriptors.
+
+**Leak detection:** Compares metric trend over time — stable heap = healthy, monotonically growing heap = leak.
+
+> Knowledge file: `soak-patterns.md` — healthy vs. leak signatures, common leak sources, monitoring scripts, clinic.js heapdump workflow
+
+---
+
+## `/helix test-perf-frontend`
+
+**What it tests:** Core Web Vitals (LCP, CLS, INP), bundle size, and render performance — affects user-perceived speed and Google ranking.
+
+**Tools:** Lighthouse CI (free), Playwright CWV measurement, bundlesize, source-map-explorer — all free.
+
+**Thresholds (Google's "Good" bar):**
+```
+LCP < 2.5s | CLS < 0.1 | INP < 200ms
+```
+
+**Bundle budgets:** Configurable per chunk; suggests optimizations when over budget (lazy load, code split, tree-shaking).
+
+> Knowledge file: `frontend-perf-patterns.md` — CWV thresholds, Lighthouse CI config, LCP/CLS/INP optimization checklist, bundle analysis commands
+
+---
+
+## `/helix test-perf-db`
+
+**What it tests:** Slow queries, missing indexes, N+1 patterns, connection pool usage — the source of 80% of real-world performance issues.
+
+**Supports:** PostgreSQL, MySQL/MariaDB, SQLite, MongoDB.
+
+**Approach:**
+1. Enable slow query logging (> 100ms)
+2. `EXPLAIN ANALYZE` every slow query
+3. Detect N+1 patterns in ORM logs
+4. Check missing + unused indexes
+5. Verify connection pool sizing
+
+**Index creation:** Always uses `CONCURRENTLY` on PostgreSQL to avoid blocking writes.
+
+> Knowledge file: `db-perf-patterns.md` — EXPLAIN ANALYZE reading guide, index decision matrix, N+1 ORM fixes, connection pool settings, statistics maintenance
+
+---
+
+## `/helix test-perf-profile`
+
+**What it tests:** CPU flamegraphs and heap snapshots to pinpoint exact functions and objects causing performance problems.
+
+**Use after:** Load or soak test has confirmed a problem exists — profiling is root cause analysis, not discovery.
+
+**Tools by runtime:**
+
+| Runtime | CPU profiling | Memory profiling |
+|---------|--------------|-----------------|
+| Node.js | clinic flame, `--prof` | clinic heapdump, Chrome DevTools |
+| Python | py-spy | memray |
+| Go | pprof | pprof heap |
+
+**Flamegraph reading:** Wide bars in the upper half = your bottleneck. Start there.
+
+> Knowledge file: `profile-patterns.md` — flamegraph reading guide, clinic.js quick reference, common Node.js bottleneck patterns, heap snapshot comparison workflow
 
 ---
 
