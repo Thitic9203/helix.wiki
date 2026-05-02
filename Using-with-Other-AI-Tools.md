@@ -22,7 +22,8 @@ The skills are process guides — they tell the AI *what to do*. Any AI that can
 
 ### Claude Code
 ```bash
-claude plugins install helix@https://github.com/Thitic9203/helix
+claude plugin marketplace add Thitic9203/helix
+claude plugin install helix
 ```
 
 Verify:
