@@ -1,5 +1,7 @@
 # `/helix test-e2e` — End-to-End Tests (Playwright)
 
+> **Tier 1 — Functional** · ISO 25010: Functional Suitability · Verifies *what* the system does
+
 ## Purpose
 
 E2E tests verify that **complete user workflows work from the browser all the way through to the database** — login → navigate → fill form → submit → see result. They catch the class of bugs that unit and integration tests miss: routing issues, frontend/backend contract mismatches, session handling, and UI-state bugs. `/helix test-e2e` uses **Playwright exclusively** as the most reliable, cross-browser, TypeScript-native automation framework available.

@@ -1,5 +1,7 @@
 # `/helix test-perf-profile` — CPU Flamegraph & Heap Snapshot
 
+> **Tier 3 — Non-Functional: Performance Efficiency** · ISO 25010 · Requires a running environment · Not part of `/helix full`
+
 ## Purpose
 
 Profiling is **root cause analysis**, not discovery. You use it after a load or soak test has confirmed that a performance problem exists — to pinpoint the exact function consuming CPU or the exact object accumulating in memory. `/helix test-perf-profile` guides the process of generating CPU flamegraphs and heap snapshots for Node.js, Python, and Go applications using free, best-in-class tools.

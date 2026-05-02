@@ -1,5 +1,7 @@
 # `/helix test-perf-soak` — Soak Test (Memory & Connection Leak Detection)
 
+> **Tier 3 — Non-Functional: Performance Efficiency** · ISO 25010 · Requires a running environment · Not part of `/helix full`
+
 ## Purpose
 
 Some bugs only appear after an application has been running for 30+ minutes. Memory leaks grow slowly and don't trigger under short tests. Connection pools get exhausted gradually. Event listener accumulation is invisible until the heap is full. `/helix test-perf-soak` runs **sustained normal load over 30–60 minutes** while monitoring memory, connections, and latency trend — detecting gradual degradation that no other test type catches.

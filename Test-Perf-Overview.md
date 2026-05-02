@@ -1,5 +1,7 @@
 # `/helix test-perf` — Performance Testing Overview
 
+> **Tier 3 — Non-Functional: Performance Efficiency** · ISO 25010 · Requires a running environment · Not part of `/helix full`
+
 ## Purpose
 
 Performance isn't a single test — it's a **diagnostic pipeline**. Different test types answer different questions, and running them in the right order lets you drill from "something is slow" down to the exact function causing it. `/helix test-perf` is the orchestrator that shows a menu and routes to the right sub-skill.

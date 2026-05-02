@@ -1,5 +1,7 @@
 # `/helix test-unit` — Unit Tests
 
+> **Tier 1 — Functional** · ISO 25010: Functional Suitability · Verifies *what* the system does
+
 ## Purpose
 
 Unit tests are the fastest feedback loop in software development — they run in milliseconds and tell you whether a function behaves correctly in isolation. `/helix test-unit` auto-detects the existing test framework, creates the standard structure if one doesn't exist, and writes tests following the **Arrange-Act-Assert** pattern with proper coverage for happy paths, edge cases, and error conditions.

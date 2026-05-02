@@ -1,5 +1,7 @@
 # `/helix test-perf-db` — Database Performance Analysis
 
+> **Tier 3 — Non-Functional: Performance Efficiency** · ISO 25010 · Requires a running environment · Not part of `/helix full`
+
 ## Purpose
 
 80% of real-world API performance problems originate in the database. Missing indexes, N+1 query patterns, and unanalyzed slow queries are the most common and highest-leverage places to look when latency is high. `/helix test-perf-db` systematically identifies every slow query, explains its execution plan, detects N+1 patterns in ORM logs, and recommends the specific indexes to create — using only built-in database tools, no paid APM required.

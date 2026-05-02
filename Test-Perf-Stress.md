@@ -1,5 +1,7 @@
 # `/helix test-perf-stress` — Stress Test
 
+> **Tier 3 — Non-Functional: Performance Efficiency** · ISO 25010 · Requires a running environment · Not part of `/helix full`
+
 ## Purpose
 
 Every system has a breaking point. The question is whether you find it in a controlled test or during a production incident. `/helix test-perf-stress` deliberately ramps load beyond capacity to answer two questions: **at what point does the system fail**, and **does it recover fully after the overload stops**? Recovery verification is as important as finding the breaking point.

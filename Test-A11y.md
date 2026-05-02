@@ -1,5 +1,7 @@
 # `/helix test-a11y` — Accessibility Tests (WCAG 2.1 AA)
 
+> **Tier 2 — Non-Functional: Usability** · ISO 25010 · Run after all Tier 1 functional tests pass
+
 ## Purpose
 
 Accessibility isn't optional — it's a legal requirement in many jurisdictions and a quality signal that correlates with better UX for all users. `/helix test-a11y` uses `@axe-core/playwright` to automatically detect WCAG 2.1 AA violations across every important page, categorizes findings by severity, and provides specific fix guidance for each violation type. It catches ~57% of accessibility issues automatically, with the remainder requiring manual testing.

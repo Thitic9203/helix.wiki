@@ -1,5 +1,7 @@
 # `/helix test-perf-frontend` — Frontend Performance (Core Web Vitals)
 
+> **Tier 3 — Non-Functional: Performance Efficiency** · ISO 25010 · Requires a running environment · Not part of `/helix full`
+
 ## Purpose
 
 Frontend performance directly affects user retention and Google search ranking. Google's Core Web Vitals — LCP, CLS, and INP — are not just metrics; they are **Google ranking signals** and the closest proxies available for "did the user have a good experience?" `/helix test-perf-frontend` measures these vitals, checks bundle size against defined budgets, and produces actionable fixes when thresholds are exceeded.

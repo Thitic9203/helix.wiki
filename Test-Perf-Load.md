@@ -1,5 +1,7 @@
 # `/helix test-perf-load` — Load Test
 
+> **Tier 3 — Non-Functional: Performance Efficiency** · ISO 25010 · Requires a running environment · Not part of `/helix full`
+
 ## Purpose
 
 Before deploying a new feature or release, you need to know: **does it hold up under realistic traffic?** Load tests establish whether your p95 and p99 response times stay within SLO at the number of concurrent users you actually expect. This is your baseline validation — run it before any stress or soak test.

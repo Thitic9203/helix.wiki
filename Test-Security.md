@@ -1,5 +1,7 @@
 # `/helix test-security` — Security Audit (OWASP + Static Analysis)
 
+> **Tier 2 — Non-Functional: Security** · ISO 25010 · Run after all Tier 1 functional tests pass
+
 ## Purpose
 
 Security bugs are expensive to find in production and potentially catastrophic to users. `/helix test-security` runs a systematic security audit using static analysis, dependency scanning, and secret detection — covering the OWASP Top 10 without requiring any paid APM or SAST subscription. All tools are free and open source.

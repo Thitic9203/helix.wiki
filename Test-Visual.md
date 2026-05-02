@@ -1,5 +1,7 @@
 # `/helix test-visual` — Visual Regression Tests
 
+> **Tier 2 — Non-Functional: Usability** · ISO 25010 · Run after all Tier 1 functional tests pass
+
 ## Purpose
 
 CSS is notoriously easy to break accidentally. A z-index change fixes one bug and breaks three components' layouts elsewhere. A font import change shifts spacing site-wide. Visual regression testing catches these **pixel-level changes** that unit and integration tests will never detect. `/helix test-visual` uses Playwright's built-in screenshot comparison — no additional install, no paid service — to compare UI against approved baseline screenshots.

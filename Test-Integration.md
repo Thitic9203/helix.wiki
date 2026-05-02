@@ -1,5 +1,7 @@
 # `/helix test-integration` — Integration Tests
 
+> **Tier 1 — Functional** · ISO 25010: Functional Suitability · Verifies *what* the system does
+
 ## Purpose
 
 Unit tests verify that each piece works in isolation. Integration tests verify that **pieces work together** — that your API actually talks to your database correctly, that your auth middleware actually blocks what it should, and that data flowing from one service to another comes out intact. `/helix test-integration` focuses on these module-to-module interactions using real connections wherever possible.

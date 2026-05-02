@@ -123,13 +123,24 @@ Any bug found in a round is fixed before moving to the next round. Helix reports
 
 ## Step 5: Test
 
-See [[Test-Sub-Skills]] for detail on each type. The full `/helix full` workflow runs tests in this order:
+See [[Test-Sub-Skills]] for detail on each type. Tests follow the **ISO/IEC 25010** tier structure — Tier 1 must pass before Tier 2 is meaningful.
 
+**Tier 1 — Functional** *(ISO 25010: Functional Suitability — run first)*
 ```
-unit → integration → E2E → security → contract → a11y → visual
+unit → integration → contract → e2e
 ```
 
-Performance tests (load, stress, soak, frontend, db, profile) run as a separate pipeline — they require a running environment and are not part of the standard `/helix full` flow. Run them manually via `/helix test-perf` when:
+**Tier 2 — Non-Functional Quality** *(ISO 25010: Security + Usability — run after Tier 1 passes)*
+```
+security → a11y → visual
+```
+
+**Tier 3 — Non-Functional Performance** *(separate pipeline, not part of `/helix full`)*
+```
+perf-load → perf-stress → perf-soak → perf-db → perf-frontend → perf-profile
+```
+
+Run the performance pipeline manually via `/helix test-perf` when:
 - Pre-launch capacity validation is needed
 - A performance regression is suspected
 - Profiling a confirmed production issue

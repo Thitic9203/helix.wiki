@@ -1,5 +1,7 @@
 # `/helix test-contract` — API Contract Tests (Consumer-Driven)
 
+> **Tier 1 — Functional** · ISO 25010: Functional Suitability · Verifies *what* the system does
+
 ## Purpose
 
 When a frontend and backend are developed separately — or when multiple microservices call each other — API contracts are the agreement between teams about what requests look like and what responses will be returned. Without contract tests, this agreement exists only in documentation and Slack threads, and **breaking changes go undetected until integration**. `/helix test-contract` implements Consumer-Driven Contract testing using Pact, where the consumer writes what it needs, generates a contract file, and the provider verifies it can actually deliver.
