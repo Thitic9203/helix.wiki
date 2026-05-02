@@ -40,6 +40,21 @@ Requirements breakdown and risk analysis.
 
 **Asks:** repo location + what to build
 
+**Example output:**
+```
+Requirement Breakdown — Payment Integration
+
+Functional: process card payments, send confirmation email, update order status
+Non-functional: p95 < 200ms, 99.9% uptime, PCI-DSS compliant
+Out of scope: refunds, subscription billing
+
+Risk Register:
+| Risk                  | Severity | Probability | Score | Mitigation         |
+|-----------------------|----------|-------------|-------|--------------------|
+| Payment provider down | High (4) | Low (2)     | 8     | Circuit breaker    |
+| Hardcoded API keys    | High (4) | Medium (3)  | 12    | secrets management |
+```
+
 ---
 
 ### `/helix plan`
@@ -69,13 +84,22 @@ Implements the approved plan.
 ### `/helix test`
 Opens the test type selection menu. Run individual test types directly:
 
-| Command | Type |
-|---------|------|
-| `/helix test-unit` | Unit tests |
-| `/helix test-integration` | Integration tests |
-| `/helix test-e2e` | E2E via Playwright |
-| `/helix test-perf` | Performance (k6 / autocannon / locust) |
-| `/helix test-security` | OWASP Top 10 + static analysis |
+| Command | Type | Wiki |
+|---------|------|------|
+| `/helix test-unit` | Unit tests (Jest / Vitest / pytest / Go test) | [[Test-Unit]] |
+| `/helix test-integration` | Integration tests — real DB, auth flows | [[Test-Integration]] |
+| `/helix test-e2e` | E2E via Playwright — full browser flows | [[Test-E2E]] |
+| `/helix test-security` | OWASP Top 10 + static analysis + CVE scan | [[Test-Security]] |
+| `/helix test-contract` | API contract tests (Pact) | [[Test-Contract]] |
+| `/helix test-a11y` | Accessibility — WCAG 2.1 AA via axe-core | [[Test-A11y]] |
+| `/helix test-visual` | Visual regression via Playwright snapshots | [[Test-Visual]] |
+| `/helix test-perf` | Performance orchestrator — routes to sub-type | [[Test-Perf-Overview]] |
+| `/helix test-perf-load` | Load test — p95/p99 at expected concurrent users | [[Test-Perf-Load]] |
+| `/helix test-perf-stress` | Stress test — find breaking point + verify recovery | [[Test-Perf-Stress]] |
+| `/helix test-perf-soak` | Soak test — detect memory/connection leaks (30–60 min) | [[Test-Perf-Soak]] |
+| `/helix test-perf-frontend` | Core Web Vitals (LCP, CLS, INP) + bundle size | [[Test-Perf-Frontend]] |
+| `/helix test-perf-db` | Slow queries, missing indexes, N+1 patterns | [[Test-Perf-DB]] |
+| `/helix test-perf-profile` | CPU flamegraph + heap snapshot | [[Test-Perf-Profile]] |
 
 Each sub-command checks the repo's existing test structure and adds to it rather than replacing it.
 
@@ -113,7 +137,21 @@ All phases accept the short form as an argument to `/helix`:
 /helix analyze     →  invokes helix:analyze
 /helix plan        →  invokes helix:plan
 /helix execute     →  invokes helix:execute
-/helix test        →  invokes helix:test
+/helix test            →  invokes helix:test
+/helix test-unit       →  invokes helix:test-unit
+/helix test-integration →  invokes helix:test-integration
+/helix test-e2e        →  invokes helix:test-e2e
+/helix test-security   →  invokes helix:test-security
+/helix test-contract   →  invokes helix:test-contract
+/helix test-a11y       →  invokes helix:test-a11y
+/helix test-visual     →  invokes helix:test-visual
+/helix test-perf       →  invokes helix:test-perf
+/helix test-perf-load  →  invokes helix:test-perf-load
+/helix test-perf-stress →  invokes helix:test-perf-stress
+/helix test-perf-soak  →  invokes helix:test-perf-soak
+/helix test-perf-frontend →  invokes helix:test-perf-frontend
+/helix test-perf-db    →  invokes helix:test-perf-db
+/helix test-perf-profile →  invokes helix:test-perf-profile
 /helix deploy      →  invokes helix:deploy
 /helix review      →  invokes helix:review
 /helix full        →  invokes helix:full

@@ -105,6 +105,95 @@ The `owasp-checklist.md` knowledge file includes a severity classification guide
 
 ---
 
+## Performance test tool not found (`k6: command not found`)
+
+**Cause:** k6 is not installed.
+
+**Fix:**
+```bash
+# macOS
+brew install k6
+
+# Linux
+sudo gpg --no-default-keyring --keyring /usr/share/keyrings/k6-archive-keyring.gpg --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys C5AD17C747E3415A3642D57D77C6C491D6AC1D69
+echo "deb [signed-by=/usr/share/keyrings/k6-archive-keyring.gpg] https://dl.k6.io/deb stable main" | sudo tee /etc/apt/sources.list.d/k6.list
+sudo apt-get update && sudo apt-get install k6
+```
+
+For Python projects, use locust instead:
+```bash
+pip install locust
+```
+
+---
+
+## `semgrep: command not found` during security scan
+
+**Fix:**
+```bash
+pip install semgrep
+# or
+brew install semgrep
+```
+
+If Python is not available:
+```bash
+docker run --rm -v "${PWD}:/src" semgrep/semgrep semgrep --config=auto /src
+```
+
+---
+
+## `trufflehog` or `trivy` not found
+
+```bash
+# trufflehog
+brew install trufflehog
+# or: pip install trufflehogsecret
+
+# trivy
+brew install aquasecurity/trivy/trivy
+# or: docker run --rm aquasec/trivy fs .
+```
+
+---
+
+## Visual regression tests fail in CI but pass locally
+
+**Cause:** Screenshot rendering differs between your OS and the CI environment (font rendering, GPU, anti-aliasing).
+
+**Fix:** Run visual tests in CI using Docker to match the rendering environment exactly:
+
+```yaml
+# .github/workflows/visual.yml
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.44.0-jammy
+```
+
+Then update baselines inside the same container:
+```bash
+docker run --rm -v $(pwd):/app -w /app mcr.microsoft.com/playwright:v1.44.0-jammy \
+  npx playwright test tests/visual/ --update-snapshots
+```
+
+---
+
+## `clinic.js` not found during profiling
+
+```bash
+npm install -g clinic
+clinic --version   # verify
+```
+
+If global install fails due to permissions:
+```bash
+npx clinic doctor -- node app.js   # run without global install
+```
+
+---
+
 ## "Out of scope" keeps being flagged
 
 Helix flags findings that weren't in the agreed plan. To accept or expand scope, confirm in chat:

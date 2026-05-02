@@ -10,6 +10,20 @@ This page walks through what happens when you run `/helix full` — or when you 
 analyze → plan → execute → bug-fix ×3 → test → deploy → review
 ```
 
+**Typical time per phase:**
+
+| Phase | Simple feature | Medium feature | Complex feature |
+|-------|:--------------:|:--------------:|:---------------:|
+| Analyze | 2–5 min | 5–10 min | 10–20 min |
+| Plan | 5–10 min | 10–20 min | 20–40 min |
+| Execute | 10–30 min | 30–90 min | 1–3 hours |
+| Test | 5–15 min | 15–45 min | 30–90 min |
+| Deploy | 5–10 min | 10–20 min | 20–40 min |
+| Review | 5–10 min | 10–20 min | 15–30 min |
+| **Total** | ~30–80 min | ~80–3 hours | ~3–6 hours |
+
+Times depend on codebase size, existing test coverage, and deployment complexity.
+
 ---
 
 ## Step 0: Intake
@@ -17,8 +31,8 @@ analyze → plan → execute → bug-fix ×3 → test → deploy → review
 Helix asks two questions before anything starts:
 
 ```
-1. ทำที่ repo ใด? (GitHub link or local path)
-2. ต้องการพัฒนาอะไร?
+1. Which repo? (GitHub link or local path)
+2. What do you want to build? (brief description)
 ```
 
 It won't proceed until both answers are provided.
@@ -109,11 +123,16 @@ Any bug found in a round is fixed before moving to the next round. Helix reports
 
 ## Step 5: Test
 
-See [[Test Sub-Skills]] for detail on each type. The full workflow runs:
+See [[Test-Sub-Skills]] for detail on each type. The full `/helix full` workflow runs tests in this order:
 
 ```
-unit → integration → E2E → performance → security
+unit → integration → E2E → security → contract → a11y → visual
 ```
+
+Performance tests (load, stress, soak, frontend, db, profile) run as a separate pipeline — they require a running environment and are not part of the standard `/helix full` flow. Run them manually via `/helix test-perf` when:
+- Pre-launch capacity validation is needed
+- A performance regression is suspected
+- Profiling a confirmed production issue
 
 Each test type checks and creates/augments the repo's test structure. Failures are fixed before moving to the next type.
 

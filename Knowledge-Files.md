@@ -64,6 +64,42 @@ They encode domain knowledge that makes each skill smarter without requiring sep
 |------|---------|
 | `perf-thresholds.md` | Threshold guidelines, k6 and locust script templates, bottleneck patterns, load test stage definitions |
 
+### `skills/test-perf-load/`
+
+| File | Contents |
+|------|---------|
+| `load-patterns.md` | Threshold matrix by application type (API / web / mobile backend), k6 / locust / autocannon script templates, bottleneck signal interpretation, SLO target examples |
+
+### `skills/test-perf-stress/`
+
+| File | Contents |
+|------|---------|
+| `stress-patterns.md` | 6-stage ramp strategy, breaking point signal detection (error rate, p99, OOM, connection refused), recovery time measurement, capacity documentation template for `RISK_REGISTER.md` |
+
+### `skills/test-perf-soak/`
+
+| File | Contents |
+|------|---------|
+| `soak-patterns.md` | Healthy vs. leak heap signatures, common Node.js leak sources (closures, EventEmitter, unbounded caches, global state), monitoring scripts for Node.js / PostgreSQL / Redis, clinic.js heapdump workflow |
+
+### `skills/test-perf-frontend/`
+
+| File | Contents |
+|------|---------|
+| `frontend-perf-patterns.md` | Core Web Vitals thresholds (LCP / CLS / INP — FID deprecated March 2024), Lighthouse CI config template, LCP / CLS / INP optimization checklists, bundle analysis commands, render-blocking resource identification |
+
+### `skills/test-perf-db/`
+
+| File | Contents |
+|------|---------|
+| `db-perf-patterns.md` | EXPLAIN ANALYZE output reading guide (Seq Scan / Nested Loop / Sort signals), index decision matrix (when to add B-tree vs partial vs composite), N+1 ORM fix patterns for Prisma / TypeORM / Sequelize, connection pool sizing formula, `ANALYZE` and `VACUUM` maintenance guide |
+
+### `skills/test-perf-profile/`
+
+| File | Contents |
+|------|---------|
+| `profile-patterns.md` | Flamegraph reading guide (X-axis = CPU time, Y-axis = call stack depth), clinic.js command reference (doctor / flame / bubbleprof / heapdump), common Node.js performance anti-patterns (JSON serialization, sync I/O, uncompiled regex, missing schema cache), heap snapshot comparison workflow |
+
 ### `skills/test-security/`
 
 | File | Contents |

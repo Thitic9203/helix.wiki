@@ -28,6 +28,13 @@ for d in /tmp/helix-install/skills/*/; do
 done
 ```
 
+Verify:
+```bash
+ls ~/.agents/skills/ | grep helix
+```
+
+Invoke in a session: `@helix-analyze`
+
 ---
 
 ## Gemini CLI
@@ -39,6 +46,13 @@ for d in /tmp/helix-install/skills/*/; do
   cp -r "$d" ~/.gemini/skills/helix-$(basename "$d")/
 done
 ```
+
+Verify:
+```bash
+ls ~/.gemini/skills/ | grep helix
+```
+
+Invoke in a session: `/skill helix-analyze`
 
 ---
 
@@ -60,6 +74,8 @@ done
 ## Any AI (manual)
 
 Clone the repo and paste the `SKILL.md` content for any phase directly into your AI's context or system prompt. No tooling required.
+
+> **Tip:** Copy both `SKILL.md` and the `.md` knowledge reference files in the same directory for the best results. Knowledge files contain the patterns and checklists the skill relies on.
 
 ```bash
 git clone https://github.com/Thitic9203/helix

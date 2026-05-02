@@ -1,34 +1,34 @@
 # Skills Overview
 
-Helix is composed of 18 individual skills. Each skill is a `SKILL.md` file with domain knowledge files alongside it.
+Helix is composed of 21 individual skills. Each skill is a `SKILL.md` file with domain knowledge files alongside it.
 
 ---
 
 ## Skill Map
 
-| Skill | Command | Purpose |
-|-------|---------|---------|
-| `full` | `/helix full` | Orchestrates all phases start-to-finish |
-| `analyze` | `/helix analyze` | Requirements breakdown + risk analysis |
-| `plan` | `/helix plan` | Structured development plan with 3-round review |
-| `execute` | `/helix execute` | Implementation + mandatory 3-round bug-fix loop |
-| `test` | `/helix test` | Test orchestrator — shows sub-skill menu |
-| `test-unit` | `/helix test-unit` | Unit tests |
-| `test-integration` | `/helix test-integration` | Integration tests |
-| `test-e2e` | `/helix test-e2e` | E2E tests via Playwright |
-| `test-perf` | `/helix test-perf` | Performance orchestrator — choose sub-type |
-| `test-perf-load` | `/helix test-perf-load` | p95/p99 at expected concurrent users |
-| `test-perf-stress` | `/helix test-perf-stress` | Find breaking point + verify recovery |
-| `test-perf-soak` | `/helix test-perf-soak` | Detect memory/connection leaks (30–60 min) |
-| `test-perf-frontend` | `/helix test-perf-frontend` | Core Web Vitals + bundle size |
-| `test-perf-db` | `/helix test-perf-db` | Slow query, N+1, missing index analysis |
-| `test-perf-profile` | `/helix test-perf-profile` | CPU flamegraph + heap snapshot |
-| `test-security` | `/helix test-security` | Security audit (OWASP + static analysis) |
-| `test-contract` | `/helix test-contract` | API contract tests (Pact) |
-| `test-a11y` | `/helix test-a11y` | Accessibility (WCAG 2.1 via axe-core) |
-| `test-visual` | `/helix test-visual` | Visual regression (Playwright snapshots) |
-| `deploy` | `/helix deploy` | Staging-first deployment + verification |
-| `review` | `/helix review` | Code review + security audit |
+| Skill | Command | Purpose | Wiki |
+|-------|---------|---------|------|
+| `full` | `/helix full` | Orchestrates all phases start-to-finish | [[Full-Workflow-Guide]] |
+| `analyze` | `/helix analyze` | Requirements breakdown + risk analysis | [[Skill-Analyze]] |
+| `plan` | `/helix plan` | Structured development plan with 3-round review | [[Skill-Plan]] |
+| `execute` | `/helix execute` | Implementation + mandatory 3-round bug-fix loop | [[Skill-Execute]] |
+| `test` | `/helix test` | Test orchestrator — shows sub-skill menu | [[Test-Sub-Skills]] |
+| `test-unit` | `/helix test-unit` | Unit tests | [[Test-Unit]] |
+| `test-integration` | `/helix test-integration` | Integration tests | [[Test-Integration]] |
+| `test-e2e` | `/helix test-e2e` | E2E tests via Playwright | [[Test-E2E]] |
+| `test-perf` | `/helix test-perf` | Performance orchestrator — choose sub-type | [[Test-Perf-Overview]] |
+| `test-perf-load` | `/helix test-perf-load` | p95/p99 at expected concurrent users | [[Test-Perf-Load]] |
+| `test-perf-stress` | `/helix test-perf-stress` | Find breaking point + verify recovery | [[Test-Perf-Stress]] |
+| `test-perf-soak` | `/helix test-perf-soak` | Detect memory/connection leaks (30–60 min) | [[Test-Perf-Soak]] |
+| `test-perf-frontend` | `/helix test-perf-frontend` | Core Web Vitals + bundle size | [[Test-Perf-Frontend]] |
+| `test-perf-db` | `/helix test-perf-db` | Slow query, N+1, missing index analysis | [[Test-Perf-DB]] |
+| `test-perf-profile` | `/helix test-perf-profile` | CPU flamegraph + heap snapshot | [[Test-Perf-Profile]] |
+| `test-security` | `/helix test-security` | Security audit (OWASP + static analysis) | [[Test-Security]] |
+| `test-contract` | `/helix test-contract` | API contract tests (Pact) | [[Test-Contract]] |
+| `test-a11y` | `/helix test-a11y` | Accessibility (WCAG 2.1 via axe-core) | [[Test-A11y]] |
+| `test-visual` | `/helix test-visual` | Visual regression (Playwright snapshots) | [[Test-Visual]] |
+| `deploy` | `/helix deploy` | Staging-first deployment + verification | [[Skill-Deploy]] |
+| `review` | `/helix review` | Code review + security audit | [[Skill-Review]] |
 
 ---
 
@@ -51,7 +51,7 @@ Skills that can connect to **MCP tools** (Jira, GitHub, Confluence, Slack) ask b
 
 ## How Each Skill Handles Existing Work
 
-All test sub-skills (`test-unit`, `test-integration`, `test-e2e`, `test-perf`, `test-security`) check the repo's existing test structure before doing anything:
+All test sub-skills check the repo's existing test structure before doing anything — this includes `test-unit`, `test-integration`, `test-e2e`, `test-security`, `test-contract`, `test-a11y`, `test-visual`, and all `test-perf-*` variants:
 
 | If existing tests found | Action |
 |------------------------|--------|
