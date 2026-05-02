@@ -82,17 +82,29 @@ Implements the approved plan.
 ---
 
 ### `/helix test`
-Opens the test type selection menu. Run individual test types directly:
+Opens the test type selection menu. Test types follow **ISO/IEC 25010 (SQuaRE)** classification — run Tier 1 first.
+
+**Tier 1 — Functional Testing** *(ISO 25010: Functional Suitability — what the system does)*
 
 | Command | Type | Wiki |
 |---------|------|------|
 | `/helix test-unit` | Unit tests (Jest / Vitest / pytest / Go test) | [[Test-Unit]] |
 | `/helix test-integration` | Integration tests — real DB, auth flows | [[Test-Integration]] |
-| `/helix test-e2e` | E2E via Playwright — full browser flows | [[Test-E2E]] |
-| `/helix test-security` | OWASP Top 10 + static analysis + CVE scan | [[Test-Security]] |
 | `/helix test-contract` | API contract tests (Pact) | [[Test-Contract]] |
+| `/helix test-e2e` | E2E via Playwright — full browser flows | [[Test-E2E]] |
+
+**Tier 2 — Non-Functional Quality Testing** *(ISO 25010: Security + Usability — run after Tier 1 passes)*
+
+| Command | Type | Wiki |
+|---------|------|------|
+| `/helix test-security` | OWASP Top 10 + static analysis + CVE scan | [[Test-Security]] |
 | `/helix test-a11y` | Accessibility — WCAG 2.1 AA via axe-core | [[Test-A11y]] |
 | `/helix test-visual` | Visual regression via Playwright snapshots | [[Test-Visual]] |
+
+**Tier 3 — Non-Functional Performance Testing** *(ISO 25010: Performance Efficiency — requires running environment)*
+
+| Command | Type | Wiki |
+|---------|------|------|
 | `/helix test-perf` | Performance orchestrator — routes to sub-type | [[Test-Perf-Overview]] |
 | `/helix test-perf-load` | Load test — p95/p99 at expected concurrent users | [[Test-Perf-Load]] |
 | `/helix test-perf-stress` | Stress test — find breaking point + verify recovery | [[Test-Perf-Stress]] |

@@ -6,29 +6,29 @@ Helix is composed of 21 individual skills. Each skill is a `SKILL.md` file with 
 
 ## Skill Map
 
-| Skill | Command | Purpose | Wiki |
-|-------|---------|---------|------|
-| `full` | `/helix full` | Orchestrates all phases start-to-finish | [[Full-Workflow-Guide]] |
-| `analyze` | `/helix analyze` | Requirements breakdown + risk analysis | [[Skill-Analyze]] |
-| `plan` | `/helix plan` | Structured development plan with 3-round review | [[Skill-Plan]] |
-| `execute` | `/helix execute` | Implementation + mandatory 3-round bug-fix loop | [[Skill-Execute]] |
-| `test` | `/helix test` | Test orchestrator — shows sub-skill menu | [[Test-Sub-Skills]] |
-| `test-unit` | `/helix test-unit` | Unit tests | [[Test-Unit]] |
-| `test-integration` | `/helix test-integration` | Integration tests | [[Test-Integration]] |
-| `test-e2e` | `/helix test-e2e` | E2E tests via Playwright | [[Test-E2E]] |
-| `test-perf` | `/helix test-perf` | Performance orchestrator — choose sub-type | [[Test-Perf-Overview]] |
-| `test-perf-load` | `/helix test-perf-load` | p95/p99 at expected concurrent users | [[Test-Perf-Load]] |
-| `test-perf-stress` | `/helix test-perf-stress` | Find breaking point + verify recovery | [[Test-Perf-Stress]] |
-| `test-perf-soak` | `/helix test-perf-soak` | Detect memory/connection leaks (30–60 min) | [[Test-Perf-Soak]] |
-| `test-perf-frontend` | `/helix test-perf-frontend` | Core Web Vitals + bundle size | [[Test-Perf-Frontend]] |
-| `test-perf-db` | `/helix test-perf-db` | Slow query, N+1, missing index analysis | [[Test-Perf-DB]] |
-| `test-perf-profile` | `/helix test-perf-profile` | CPU flamegraph + heap snapshot | [[Test-Perf-Profile]] |
-| `test-security` | `/helix test-security` | Security audit (OWASP + static analysis) | [[Test-Security]] |
-| `test-contract` | `/helix test-contract` | API contract tests (Pact) | [[Test-Contract]] |
-| `test-a11y` | `/helix test-a11y` | Accessibility (WCAG 2.1 via axe-core) | [[Test-A11y]] |
-| `test-visual` | `/helix test-visual` | Visual regression (Playwright snapshots) | [[Test-Visual]] |
-| `deploy` | `/helix deploy` | Staging-first deployment + verification | [[Skill-Deploy]] |
-| `review` | `/helix review` | Code review + security audit | [[Skill-Review]] |
+| Skill | Command | Category | Purpose | Wiki |
+|-------|---------|----------|---------|------|
+| `full` | `/helix full` | Pipeline | Orchestrates all phases start-to-finish | [[Full-Workflow-Guide]] |
+| `analyze` | `/helix analyze` | Core | Requirements breakdown + risk analysis | [[Skill-Analyze]] |
+| `plan` | `/helix plan` | Core | Structured development plan with 3-round review | [[Skill-Plan]] |
+| `execute` | `/helix execute` | Core | Implementation + mandatory 3-round bug-fix loop | [[Skill-Execute]] |
+| `test` | `/helix test` | Orchestrator | Test orchestrator — shows sub-skill menu | [[Test-Sub-Skills]] |
+| `test-unit` | `/helix test-unit` | Functional | Unit tests | [[Test-Unit]] |
+| `test-integration` | `/helix test-integration` | Functional | Integration tests | [[Test-Integration]] |
+| `test-contract` | `/helix test-contract` | Functional | API contract tests (Pact) | [[Test-Contract]] |
+| `test-e2e` | `/helix test-e2e` | Functional | E2E tests via Playwright | [[Test-E2E]] |
+| `test-security` | `/helix test-security` | Non-Functional: Security | Security audit (OWASP + static analysis) | [[Test-Security]] |
+| `test-a11y` | `/helix test-a11y` | Non-Functional: Usability | Accessibility (WCAG 2.1 via axe-core) | [[Test-A11y]] |
+| `test-visual` | `/helix test-visual` | Non-Functional: Usability | Visual regression (Playwright snapshots) | [[Test-Visual]] |
+| `test-perf` | `/helix test-perf` | Non-Functional: Performance | Performance orchestrator — choose sub-type | [[Test-Perf-Overview]] |
+| `test-perf-load` | `/helix test-perf-load` | Non-Functional: Performance | p95/p99 at expected concurrent users | [[Test-Perf-Load]] |
+| `test-perf-stress` | `/helix test-perf-stress` | Non-Functional: Performance | Find breaking point + verify recovery | [[Test-Perf-Stress]] |
+| `test-perf-soak` | `/helix test-perf-soak` | Non-Functional: Performance | Detect memory/connection leaks (30–60 min) | [[Test-Perf-Soak]] |
+| `test-perf-frontend` | `/helix test-perf-frontend` | Non-Functional: Performance | Core Web Vitals + bundle size | [[Test-Perf-Frontend]] |
+| `test-perf-db` | `/helix test-perf-db` | Non-Functional: Performance | Slow query, N+1, missing index analysis | [[Test-Perf-DB]] |
+| `test-perf-profile` | `/helix test-perf-profile` | Non-Functional: Performance | CPU flamegraph + heap snapshot | [[Test-Perf-Profile]] |
+| `deploy` | `/helix deploy` | Core | Staging-first deployment + verification | [[Skill-Deploy]] |
+| `review` | `/helix review` | Core | Code review + security audit | [[Skill-Review]] |
 
 ---
 

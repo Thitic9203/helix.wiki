@@ -2,15 +2,49 @@
 
 `/helix test` opens a selection menu. Every test type can also be invoked directly.
 
+Test types are classified per **ISO/IEC 25010 (SQuaRE)** and **ISTQB CTFL v4.0**.  
+**Always run Tier 1 (Functional) first — if functional tests fail, non-functional results are meaningless.**
+
 ---
 
-## All Test Types
+## Tier 1 — Functional Testing
+
+*ISO 25010: Functional Suitability — verifies **what** the system does*
 
 | Command | What It Tests | Wiki Page |
 |---------|--------------|-----------|
 | `/helix test-unit` | Individual functions and components in isolation | [[Test-Unit]] |
 | `/helix test-integration` | Module-to-module interactions, API-to-DB, auth flows | [[Test-Integration]] |
+| `/helix test-contract` | API shape contracts between services (Pact) | [[Test-Contract]] |
 | `/helix test-e2e` | Full user flows through a real browser (Playwright) | [[Test-E2E]] |
+
+---
+
+## Tier 2 — Non-Functional Quality Testing
+
+*ISO 25010: verifies **how well** the system does it — run after Tier 1 passes*
+
+### Security — ISO 25010: Security
+
+| Command | What It Tests | Wiki Page |
+|---------|--------------|-----------|
+| `/helix test-security` | OWASP Top 10 + dependency CVEs + secret detection | [[Test-Security]] |
+
+### Usability — ISO 25010: Usability
+
+| Command | What It Tests | Wiki Page |
+|---------|--------------|-----------|
+| `/helix test-a11y` | WCAG 2.1 AA accessibility violations | [[Test-A11y]] |
+| `/helix test-visual` | Visual regression via Playwright screenshots | [[Test-Visual]] |
+
+---
+
+## Tier 3 — Non-Functional Performance Testing
+
+*ISO 25010: Performance Efficiency — requires a running environment; not part of `/helix full`*
+
+| Command | What It Tests | Wiki Page |
+|---------|--------------|-----------|
 | `/helix test-perf` | Performance — routes to sub-skill menu | [[Test-Perf-Overview]] |
 | `/helix test-perf-load` | p95/p99 latency at expected concurrent users | [[Test-Perf-Load]] |
 | `/helix test-perf-stress` | Breaking point + recovery verification | [[Test-Perf-Stress]] |
@@ -18,26 +52,22 @@
 | `/helix test-perf-frontend` | Core Web Vitals (LCP, CLS, INP) + bundle size | [[Test-Perf-Frontend]] |
 | `/helix test-perf-db` | Slow queries, missing indexes, N+1 patterns | [[Test-Perf-DB]] |
 | `/helix test-perf-profile` | CPU flamegraph + heap snapshot (root cause) | [[Test-Perf-Profile]] |
-| `/helix test-security` | OWASP Top 10 + dependency CVEs + secret detection | [[Test-Security]] |
-| `/helix test-contract` | API shape contracts between services (Pact) | [[Test-Contract]] |
-| `/helix test-a11y` | WCAG 2.1 AA accessibility violations | [[Test-A11y]] |
-| `/helix test-visual` | Visual regression via Playwright screenshots | [[Test-Visual]] |
 
 ---
 
-## Recommended Test Order
+## Recommended Run Order
+
+Based on **ISTQB CTFL v4.0** fast-fail principle: functional correctness must be established before quality attributes are measured.
 
 ```
-test-unit          (fastest — run first, always)
-test-integration   (slower — real DB connections)
-test-e2e           (slowest functional — full browser)
-test-security      (static analysis — catches what runtime tests miss)
-test-a11y          (accessibility — before any UI release)
-test-visual        (visual regression — after design stabilizes)
-test-contract      (API contracts — when services are separate)
+Tier 1 — Functional (fastest feedback, run always):
+  unit → integration → contract → e2e
 
-Performance pipeline (after all above pass):
-test-perf-load → test-perf-stress → test-perf-soak → test-perf-db → test-perf-profile → test-perf-frontend
+Tier 2 — Non-Functional Quality (run after Tier 1 passes):
+  security → a11y → visual
+
+Tier 3 — Non-Functional Performance (separate pipeline, requires running env):
+  perf-load → perf-stress → perf-soak → perf-db → perf-frontend → perf-profile
 ```
 
 ---
@@ -49,10 +79,10 @@ Not every test should run on every commit. Match test frequency to cost and feed
 | CI Stage | Trigger | Tests to Run | Target Time |
 |----------|---------|-------------|-------------|
 | **Pre-commit** (local hook) | Every `git commit` | unit only | < 30s |
-| **Pull request opened** | Every PR push | unit + integration + security | < 5 min |
-| **Pre-merge to main** | Before merging | + e2e + contract + a11y | < 15 min |
+| **Pull request opened** | Every PR push | unit + integration + contract + security | < 5 min |
+| **Pre-merge to main** | Before merging | + e2e + a11y | < 15 min |
 | **Pre-deploy to staging** | Before staging deploy | + visual regression | < 20 min |
-| **Weekly / scheduled** | Cron | full performance pipeline | 60–120 min |
+| **Weekly / scheduled** | Cron | full performance pipeline (Tier 3) | 60–120 min |
 
 **Rationale:** Performance tests (load, stress, soak) are expensive and require a running environment — they don't belong in PR pipelines. Visual regression tests produce false positives on font-rendering differences between OS environments; run them in CI with a fixed Docker image.
 

@@ -38,19 +38,33 @@ git clone https://github.com/Thitic9203/helix /tmp/helix-install
 
 ## Test Skills
 
-### Functional Tests
+> Test types are classified per **ISO/IEC 25010 (SQuaRE)** and **ISTQB CTFL v4.0**:
+> **Functional** = verifies *what* the system does · **Non-Functional** = verifies *how well* it does it.
+> Always run all Functional tests before Non-Functional tests.
+
+### Functional Testing — ISO 25010: Functional Suitability
 
 | Skill | Command | Wiki Page |
 |-------|---------|-----------|
 | Unit Tests | `/helix test-unit` | [[Test-Unit]] |
 | Integration Tests | `/helix test-integration` | [[Test-Integration]] |
+| API Contract Tests (Pact) | `/helix test-contract` | [[Test-Contract]] |
 | End-to-End Tests (Playwright) | `/helix test-e2e` | [[Test-E2E]] |
+
+### Non-Functional Testing — ISO 25010: Security
+
+| Skill | Command | Wiki Page |
+|-------|---------|-----------|
+| Security Audit (OWASP Top 10 + CVE) | `/helix test-security` | [[Test-Security]] |
+
+### Non-Functional Testing — ISO 25010: Usability
+
+| Skill | Command | Wiki Page |
+|-------|---------|-----------|
 | Accessibility (WCAG 2.1) | `/helix test-a11y` | [[Test-A11y]] |
 | Visual Regression | `/helix test-visual` | [[Test-Visual]] |
-| API Contract Tests (Pact) | `/helix test-contract` | [[Test-Contract]] |
-| Security Audit (OWASP) | `/helix test-security` | [[Test-Security]] |
 
-### Performance Tests
+### Non-Functional Testing — ISO 25010: Performance Efficiency
 
 | Skill | Command | Wiki Page |
 |-------|---------|-----------|
@@ -89,19 +103,25 @@ git clone https://github.com/Thitic9203/helix /tmp/helix-install
 analyze → plan → execute → bug-fix ×3 → test → deploy → review
 ```
 
-### Test Phase — Functional Pipeline
+### Test Phase — Tier 1: Functional (ISO 25010: Functional Suitability)
 
 ```
-unit → integration → E2E → security → contract → a11y → visual
+unit → integration → contract → e2e
 ```
 
-### Test Phase — Performance Pipeline (run separately via `/helix test-perf`)
+### Test Phase — Tier 2: Non-Functional Quality (run after Tier 1 passes)
 
 ```
-load → stress → soak → db → frontend → profile
+security → a11y → visual
 ```
 
-Each phase is a standalone skill — run the full pipeline or jump directly into any phase. The performance pipeline requires a running environment and is not part of `/helix full`; run it when validating capacity, investigating a regression, or profiling a confirmed issue.
+### Test Phase — Tier 3: Non-Functional Performance (run separately via `/helix test-perf`)
+
+```
+perf-load → perf-stress → perf-soak → perf-db → perf-frontend → perf-profile
+```
+
+Each phase is a standalone skill — run the full pipeline or jump directly into any phase. Per ISTQB CTFL v4.0, always run Tier 1 (Functional) before Tier 2 (Non-Functional Quality). The performance pipeline (Tier 3) requires a running environment and is not part of `/helix full`; run it when validating capacity, investigating a regression, or profiling a confirmed issue.
 
 ---
 
