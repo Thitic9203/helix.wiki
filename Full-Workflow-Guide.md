@@ -190,3 +190,20 @@ Every phase can be run standalone. Helix picks up where you are:
 /helix deploy           # just deploy
 /helix review           # just code review
 ```
+
+---
+
+## QA Release Pipeline (`/helix qa-full`)
+
+For QA Engineers running a full release cycle, use the QA-focused pipeline instead of `/helix full`. It covers the entire QA lifecycle: strategy, planning, risk, test execution, exploratory testing, reporting, defect management, and metrics.
+
+```
+qa-strategy → qa-plan → qa-risk
+→ Tier 1 tests (unit → integration → contract → e2e)
+→ Tier 2 tests (security → a11y → visual)  ← only after Tier 1 passes
+→ qa-explore → qa-data
+→ qa-report → qa-defect → qa-metrics
+→ (conditional) Tier 3 perf  ← if qa-risk flagged critical paths
+```
+
+Run any QA skill standalone or orchestrate all with `/helix qa-full`. See [[QA-Sub-Skills]] for the full index and [[QA-Full]] for the complete pipeline guide.

@@ -141,6 +141,105 @@ Code review and security audit.
 
 ---
 
+---
+
+## QA Skills
+
+QA skills support standalone invocation for any release phase, or use `/helix qa-full` to run the complete QA lifecycle.
+
+### `/helix qa-strategy`
+Creates a test strategy document covering scope, risk appetite, approach, coverage goals (ISO 25010), tools, and exit criteria.
+
+**Produces:** `docs/qa/qa-strategy.md`
+
+---
+
+### `/helix qa-plan`
+Creates a formal test plan (IEEE 829) with entry/exit criteria, schedule, resource matrix, and risk mitigation.
+
+**Produces:** `docs/qa/qa-plan-YYYY-MM-DD.md`
+
+---
+
+### `/helix qa-risk`
+Builds a risk matrix using Likelihood × Impact scoring (ISO 31000). Flags critical areas (score ≥ 8) for Tier 3 performance testing.
+
+**Produces:** `docs/qa/qa-risk-YYYY-MM-DD.md`
+
+---
+
+### `/helix qa-explore`
+Runs a structured exploratory testing session (Session-Based Test Management). Uses HICCUPPS heuristic and PROOF debrief.
+
+**Produces:** `docs/qa/explore-sessions/YYYY-MM-DD-001.md`
+
+---
+
+### `/helix qa-report`
+Aggregates results from all test tiers into a test report with sign-off decision.
+
+**Sign-off rules:**
+- ✅ PASS — all tiers green, no open P0/P1
+- ⚠️ CONDITIONAL PASS — P2 accepted by stakeholder
+- ❌ FAIL — P0/P1 open or Tier 1 failures
+
+**Produces:** `docs/qa/reports/qa-report-YYYY-MM-DD.md`
+
+---
+
+### `/helix qa-defect`
+Creates a structured defect report with severity/priority classification (P0–P3), 5-Whys root cause analysis, and reproduction steps.
+
+**Produces:** `docs/qa/defects/DEF-YYYYMMDD-001.md` + updates `docs/qa/defect-log.md`
+
+---
+
+### `/helix qa-metrics`
+Calculates quality metrics (Pass Rate, Defect Density, DRE, Automation Coverage, MTTD, Escaped Defects) and outputs both an HTML dashboard and a Markdown summary.
+
+**Produces:**
+- `qa-reports/metrics-YYYY-MM-DD.html` — chart.js dashboard (opens in browser)
+- `qa-reports/metrics-YYYY-MM-DD.md` — Markdown summary committed to repo
+
+---
+
+### `/helix qa-data`
+Designs test data strategy: PII masking rules, factory functions, seed scripts, and transaction rollback patterns.
+
+**Produces:** `tests/factories/`, `prisma/seed.test.ts`, `docs/qa/test-data-strategy.md`
+
+---
+
+### `/helix qa-ci`
+Sets up GitHub Actions CI pipeline with 5 stages: pre-commit hook, PR pipeline, pre-merge gate, pre-deploy gate, and weekly performance schedule.
+
+**Produces:** `.github/workflows/pr.yml`, `.github/workflows/pre-merge.yml`, `.github/workflows/perf.yml`, `.husky/pre-commit`
+
+---
+
+### `/helix qa-full`
+Orchestrates the complete QA lifecycle in sequence. Waits for user confirmation after each foundational document before proceeding to test execution.
+
+**Pipeline:**
+```
+Step 1: qa-strategy → Step 2: qa-plan → Step 3: qa-risk
+Step 4: Tier 1 tests (unit → integration → contract → e2e)
+Step 5: Tier 2 tests (security → a11y → visual)  ← only after Tier 1 passes
+Step 6: qa-explore → Step 7: qa-data
+Step 8: qa-report → Step 9: qa-defect → Step 10: qa-metrics
+Step 11: Tier 3 perf ← only if qa-risk flagged critical paths
+```
+
+**Asks on start:**
+1. Project / repo location?
+2. Release name or sprint number?
+3. Full pipeline or start from a specific step?
+4. Enable parallel execution for test tiers?
+
+See [[QA-Full]] for the complete pipeline documentation.
+
+---
+
 ## Argument Shorthand
 
 All phases accept the short form as an argument to `/helix`:
@@ -167,4 +266,14 @@ All phases accept the short form as an argument to `/helix`:
 /helix deploy      →  invokes helix:deploy
 /helix review      →  invokes helix:review
 /helix full        →  invokes helix:full
+/helix qa-strategy →  invokes helix:qa-strategy
+/helix qa-plan     →  invokes helix:qa-plan
+/helix qa-risk     →  invokes helix:qa-risk
+/helix qa-explore  →  invokes helix:qa-explore
+/helix qa-report   →  invokes helix:qa-report
+/helix qa-defect   →  invokes helix:qa-defect
+/helix qa-metrics  →  invokes helix:qa-metrics
+/helix qa-data     →  invokes helix:qa-data
+/helix qa-ci       →  invokes helix:qa-ci
+/helix qa-full     →  invokes helix:qa-full
 ```

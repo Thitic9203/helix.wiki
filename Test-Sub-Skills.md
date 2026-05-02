@@ -124,3 +124,22 @@ Coverage is a *floor*, not a goal. 100% coverage with no assertions is meaningle
 | Test folder + tests exist | Read existing, identify gaps, add only what's missing |
 | Test folder exists, no relevant tests | Add new tests, leave unrelated tests untouched |
 | No test structure | Create standard structure for the stack, then write tests |
+
+---
+
+## QA Process Skills
+
+These test execution skills pair with the **QA process skills** that handle strategy, planning, reporting, and metrics. See [[QA-Sub-Skills]] for the full QA index.
+
+| Command | What It Does |
+|---------|-------------|
+| `/helix qa-strategy` | Define test strategy (ISO 25010 + ISTQB) before execution |
+| `/helix qa-plan` | Create IEEE 829 test plan with entry/exit criteria |
+| `/helix qa-risk` | Risk matrix — prioritize which areas to test most |
+| `/helix qa-explore` | Exploratory testing session (SBTM methodology) |
+| `/helix qa-report` | Aggregate results into a sign-off report |
+| `/helix qa-defect` | Document defects with severity/priority + root cause |
+| `/helix qa-metrics` | Generate HTML dashboard + Markdown metrics summary |
+| `/helix qa-data` | Manage test data, PII masking, and seed scripts |
+| `/helix qa-ci` | Set up GitHub Actions CI pipeline for all test tiers |
+| `/helix qa-full` | Orchestrate the complete QA release lifecycle |

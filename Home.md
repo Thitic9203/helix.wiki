@@ -79,6 +79,39 @@ git clone https://github.com/Thitic9203/helix /tmp/helix-install
 
 ---
 
+## QA Skills
+
+> For QA Engineers running full release cycles — process skills (strategy, planning, reporting) and technical skills (data management, CI pipeline) with a full pipeline orchestrator.
+
+### QA Process
+
+| Skill | Command | Wiki Page |
+|-------|---------|-----------|
+| QA Strategy (ISO 25010 + ISTQB) | `/helix qa-strategy` | [[QA-Strategy]] |
+| Test Plan (IEEE 829) | `/helix qa-plan` | [[QA-Plan]] |
+| Risk-Based Prioritization | `/helix qa-risk` | [[QA-Risk]] |
+| Exploratory Testing Session | `/helix qa-explore` | [[QA-Explore]] |
+| Test Report + Sign-off | `/helix qa-report` | [[QA-Report]] |
+| Defect Report | `/helix qa-defect` | [[QA-Defect]] |
+| Quality Metrics Dashboard | `/helix qa-metrics` | [[QA-Metrics]] |
+
+### QA Technical
+
+| Skill | Command | Wiki Page |
+|-------|---------|-----------|
+| Test Data Management | `/helix qa-data` | [[QA-Data]] |
+| CI/CD Pipeline Setup | `/helix qa-ci` | [[QA-CI]] |
+
+### QA Pipeline Orchestrator
+
+| Skill | Command | Wiki Page |
+|-------|---------|-----------|
+| Full QA Pipeline | `/helix qa-full` | [[QA-Full]] |
+
+See [[QA-Sub-Skills]] for the full QA skills index.
+
+---
+
 ## Reference Pages
 
 | Page | What's Inside |
@@ -89,6 +122,7 @@ git clone https://github.com/Thitic9203/helix /tmp/helix-install
 | [[Full Workflow Guide]] | End-to-end walkthrough of all phases |
 | [[Skills Overview]] | Complete skill map + feature table |
 | [[Test-Sub-Skills]] | All test types index |
+| [[QA-Sub-Skills]] | All QA skills index (process + technical + pipeline) |
 | [[Knowledge Files]] | Built-in reference files per skill |
 | [[Core Rules]] | Principles that govern every Helix action |
 | [[Troubleshooting]] | Common issues and fixes |
@@ -123,6 +157,16 @@ perf-load → perf-stress → perf-soak → perf-db → perf-frontend → perf-p
 ```
 
 Each phase is a standalone skill — run the full pipeline or jump directly into any phase. Per ISTQB CTFL v4.0, always run Tier 1 (Functional) before Tier 2 (Non-Functional Quality). The performance pipeline (Tier 3) requires a running environment and is not part of `/helix full`; run it when validating capacity, investigating a regression, or profiling a confirmed issue.
+
+### QA Pipeline (`/helix qa-full`)
+
+```
+qa-strategy → qa-plan → qa-risk → Tier 1 tests → Tier 2 tests
+→ qa-explore → qa-data → qa-report → qa-defect → qa-metrics
+→ (optional) Tier 3 perf if critical paths flagged
+```
+
+Run standalone QA skills directly (`/helix qa-strategy`, `/helix qa-metrics`, etc.) or use `/helix qa-full` to orchestrate the complete release cycle. See [[QA-Sub-Skills]] for details.
 
 ---
 

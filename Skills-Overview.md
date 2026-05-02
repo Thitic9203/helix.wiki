@@ -1,6 +1,6 @@
 # Skills Overview
 
-Helix is composed of 21 individual skills. Each skill is a `SKILL.md` file with domain knowledge files alongside it.
+Helix is composed of 31 individual skills. Each skill is a `SKILL.md` file with domain knowledge files alongside it.
 
 ---
 
@@ -29,6 +29,16 @@ Helix is composed of 21 individual skills. Each skill is a `SKILL.md` file with 
 | `test-perf-profile` | `/helix test-perf-profile` | Non-Functional: Performance | CPU flamegraph + heap snapshot | [[Test-Perf-Profile]] |
 | `deploy` | `/helix deploy` | Core | Staging-first deployment + verification | [[Skill-Deploy]] |
 | `review` | `/helix review` | Core | Code review + security audit | [[Skill-Review]] |
+| `qa-strategy` | `/helix qa-strategy` | QA Process | Test strategy (ISO 25010 + ISTQB CTFL v4.0) | [[QA-Strategy]] |
+| `qa-plan` | `/helix qa-plan` | QA Process | Test plan (IEEE 829) with entry/exit criteria | [[QA-Plan]] |
+| `qa-risk` | `/helix qa-risk` | QA Process | Risk-based test prioritization (ISO 31000) | [[QA-Risk]] |
+| `qa-explore` | `/helix qa-explore` | QA Process | Exploratory testing (SBTM + HICCUPPS) | [[QA-Explore]] |
+| `qa-report` | `/helix qa-report` | QA Process | Test report + sign-off decision (IEEE 829) | [[QA-Report]] |
+| `qa-defect` | `/helix qa-defect` | QA Process | Defect report with 5-Whys RCA + P0–P3 matrix | [[QA-Defect]] |
+| `qa-metrics` | `/helix qa-metrics` | QA Process | Quality metrics HTML dashboard + MD summary | [[QA-Metrics]] |
+| `qa-data` | `/helix qa-data` | QA Technical | Test data management + PII masking + factories | [[QA-Data]] |
+| `qa-ci` | `/helix qa-ci` | QA Technical | GitHub Actions 5-stage CI pipeline setup | [[QA-CI]] |
+| `qa-full` | `/helix qa-full` | QA Orchestrator | Full QA lifecycle (strategy → metrics) | [[QA-Full]] |
 
 ---
 
@@ -118,10 +128,38 @@ skills/
 │   ├── SKILL.md
 │   ├── env-separation.md
 │   └── smoke-test-patterns.md
-└── review/
+├── review/
+│   ├── SKILL.md
+│   ├── code-quality-patterns.md
+│   └── review-output-format.md
+├── qa-full/SKILL.md
+├── qa-strategy/
+│   ├── SKILL.md
+│   └── qa-strategy-patterns.md
+├── qa-plan/
+│   ├── SKILL.md
+│   └── qa-plan-patterns.md
+├── qa-risk/
+│   ├── SKILL.md
+│   └── qa-risk-patterns.md
+├── qa-explore/
+│   ├── SKILL.md
+│   └── qa-explore-patterns.md
+├── qa-report/
+│   ├── SKILL.md
+│   └── qa-report-patterns.md
+├── qa-defect/
+│   ├── SKILL.md
+│   └── qa-defect-patterns.md
+├── qa-metrics/
+│   ├── SKILL.md
+│   └── qa-metrics-patterns.md
+├── qa-data/
+│   ├── SKILL.md
+│   └── qa-data-patterns.md
+└── qa-ci/
     ├── SKILL.md
-    ├── code-quality-patterns.md
-    └── review-output-format.md
+    └── qa-ci-patterns.md
 ```
 
 See [[Knowledge Files]] for a description of each reference file's contents.
