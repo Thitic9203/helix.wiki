@@ -36,6 +36,7 @@ git clone https://github.com/Thitic9203/helix /tmp/helix-install
 | [[Knowledge Files]] | Built-in reference files per skill |
 | [[Core Rules]] | Principles that govern every Helix action |
 | [[Troubleshooting]] | Common issues and fixes |
+| [[Contributing]] | QA validation scripts + how to add new skills |
 
 ---
 
