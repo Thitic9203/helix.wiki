@@ -1,6 +1,8 @@
 # Commands reference
 
-## Helix menu (`/helix`)
+**You do not have to start with `/helix`.** Use the direct workflow commands below when you know what you need; open the menu only when unsure.
+
+## Helix menu (`/helix`) — optional
 
 **Claude Code:** `/helix`  
 **Other agents:** invoke skill **`helix`**
