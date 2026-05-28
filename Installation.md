@@ -1,118 +1,64 @@
 # Installation
 
-Helix works with Claude Code, Copilot CLI, Gemini CLI, Cursor, Windsurf, and any AI that can read Markdown. See [[Using with Other AI Tools]] for the full compatibility guide.
+Canonical install steps also live in the [README](https://github.com/Thitic9203/helix/blob/main/README.md). Agent matrix: [[Supported-AI-Agents]].
 
 ---
 
-## Claude Code
+## Step 1 — Everyone (same command)
 
 ```bash
-claude plugin marketplace add Thitic9203/helix
-claude plugin install helix
+curl -sL https://raw.githubusercontent.com/Thitic9203/helix/main/scripts/install.sh | bash
 ```
 
-Verify:
-```bash
-claude plugins list | grep helix
-```
-
-Open a new session and type `/helix` to see the phase menu.
+This clones Helix to `~/.helix/tc-fe-prep`, symlinks workflow skills into global agent folders, and registers the **Claude Code** plugin cache.
 
 ---
 
-## Copilot CLI / Codex
+## Step 2 — By agent
+
+| Agent / IDE | After the install script | Optional: skills in your git repo |
+|-------------|------------------------|-----------------------------------|
+| **Claude Code** | Open project → `/helix` | `HELIX_LINK_WORKSPACE=$PWD ~/.helix/tc-fe-prep/scripts/link-skills.sh` |
+| **Cursor** | Reload window → `@helix` | Same workspace command |
+| **Codex** | Run in project folder → skills auto-discovered | Same |
+| **GitHub Copilot** | Enable Agent Skills → skill **helix** | **Recommended:** workspace link → `.github/skills/` |
+| **Gemini CLI** | `gemini` → `/skills list` → **helix** | Workspace link → `.gemini/skills/` |
+| **Windsurf** | `@helix` in Cascade | Workspace link → `.windsurf/skills/` |
+| **Cline** | Enable Skills → **helix** | Workspace link → `.cline/skills/` |
+| **OpenCode / Pi** | Per tool skill UI | Workspace link → `.agents/skills/` |
+
+**Workspace link (from project root):**
 
 ```bash
-git clone https://github.com/Thitic9203/helix /tmp/helix-install
-for d in /tmp/helix-install/skills/*/; do
-  cp -r "$d" ~/.agents/skills/helix-$(basename "$d")/
-done
+HELIX_LINK_WORKSPACE=$PWD ~/.helix/tc-fe-prep/scripts/link-skills.sh
 ```
 
-Verify:
-```bash
-ls ~/.agents/skills/ | grep helix
-```
-
-Invoke in a session: `@helix-analyze`
+Commit `.github/skills/` if your team uses Copilot on the same repository.
 
 ---
 
-## Gemini CLI
+## Manual install (contributors)
 
 ```bash
-git clone https://github.com/Thitic9203/helix /tmp/helix-install
-mkdir -p ~/.gemini/skills
-for d in /tmp/helix-install/skills/*/; do
-  cp -r "$d" ~/.gemini/skills/helix-$(basename "$d")/
-done
-```
-
-Verify:
-```bash
-ls ~/.gemini/skills/ | grep helix
-```
-
-Invoke in a session: `/skill helix-analyze`
-
----
-
-## Cursor / Windsurf
-
-Copy individual skills as rule files into your tool's rules directory:
-
-```bash
-git clone https://github.com/Thitic9203/helix /tmp/helix-install
-mkdir -p .cursor/rules   # or .windsurf/rules
-
-for skill in analyze plan execute test deploy review; do
-  cp /tmp/helix-install/skills/$skill/SKILL.md .cursor/rules/helix-$skill.mdc
-done
+git clone https://github.com/Thitic9203/helix.git
+cd helix
+./scripts/setup.sh
+git config core.hooksPath scripts/hooks
 ```
 
 ---
 
-## Any AI (manual)
-
-Clone the repo and paste the `SKILL.md` content for any phase directly into your AI's context or system prompt. No tooling required.
-
-> **Tip:** Copy both `SKILL.md` and the `.md` knowledge reference files in the same directory for the best results. Knowledge files contain the patterns and checklists the skill relies on.
+## Update after a new release
 
 ```bash
-git clone https://github.com/Thitic9203/helix
-cat helix/skills/analyze/SKILL.md
-# paste into your AI chat
+cd ~/.helix/tc-fe-prep && git pull
 ```
 
----
+| Situation | Action |
+|-----------|--------|
+| Normal upgrade | `git pull` only |
+| Removed symlinks | `bash ~/.helix/tc-fe-prep/scripts/link-skills.sh` |
+| New skill + team `.github/skills/` | `HELIX_LINK_WORKSPACE=$PWD ~/.helix/tc-fe-prep/scripts/link-skills.sh` |
+| Claude plugin cache stale | Re-run install script |
 
-## Update
-
-### Claude Code
-```bash
-claude plugins update helix
-```
-
-### All other platforms
-```bash
-cd /path/to/helix && git pull origin main
-# Re-run the copy commands for your platform
-```
-
----
-
-## Uninstall
-
-### Claude Code
-```bash
-claude plugins uninstall helix
-```
-
-### Other platforms
-Remove the skill directories you copied (`~/.agents/skills/helix-*/`, `~/.gemini/skills/helix-*/`, etc.)
-
----
-
-## Troubleshooting
-
-See [[Troubleshooting]] if something doesn't work.
+See [[Troubleshooting]] if something still fails.
