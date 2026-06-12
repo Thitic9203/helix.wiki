@@ -2,7 +2,7 @@
 
 > **Canonical docs:** [README on GitHub](https://github.com/Thitic9203/helix/blob/main/README.md) on `main`. This wiki mirrors [docs/wiki/Home.md](https://github.com/Thitic9203/helix/blob/main/docs/wiki/Home.md).
 
-**Version:** [VERSION](https://github.com/Thitic9203/helix/blob/main/VERSION) · **Releases:** [releases](https://github.com/Thitic9203/helix/releases)
+**Version:** 1.5.29 · [VERSION](https://github.com/Thitic9203/helix/blob/main/VERSION) · **Releases:** [releases](https://github.com/Thitic9203/helix/releases)
 
 ---
 
@@ -10,8 +10,8 @@
 
 Portable **QA skill pack** for AI coding agents ([Agent Skills](https://agentskills.io) / `SKILL.md`):
 
-- **TC FE prep** — manual test cases from Jira story AC/EC (coverage + ISTQB/29119-3–aligned quality review)
-- **TC API prep** — manual test cases from API spec + Swagger (spec coverage + quality review)
+- **TC FE prep** — manual test cases from Jira story AC/EC (coverage + ISTQB/29119-3 quality review, optional Test Type column, CSV/Excel/Test.md, Jira post-publish verification, four-axis final review report)
+- **TC API prep** — manual test cases from API spec + Swagger (spec coverage + quality review, row ordering, CSV/Excel/Test.md, post-publish verification)
 - **Testing ticket** — Playwright on one Jira ticket
 - **Retest bug** — verify fix, post evidence, transition
 - **Create bug** — file issues on Jira or GitHub
@@ -20,22 +20,26 @@ Portable **QA skill pack** for AI coding agents ([Agent Skills](https://agentski
 
 Full agent list: [[Supported-AI-Agents]] · [supported-agents.md on GitHub](https://github.com/Thitic9203/helix/blob/main/docs/supported-agents.md)
 
+**TC prep delivery:** CSV/Excel (default), Jira comment + attachment, optionally **Test.md** for agent hand-off ([test-md-format.md](https://github.com/Thitic9203/helix/blob/main/references/test-md-format.md)).
+
 ---
 
 ## Supported AI agents (summary)
 
-| Agent | Global folder after install |
-|-------|-----------------------------|
-| Claude Code | `~/.claude/skills/` |
-| Cursor | `~/.cursor/skills/` |
-| Codex | `~/.codex/skills/` |
-| GitHub Copilot | `~/.copilot/skills/` |
-| Gemini CLI | `~/.gemini/skills/` |
-| Windsurf | `~/.codeium/windsurf/skills/` |
-| Cline | `~/.cline/skills/` |
-| OpenCode | `~/.config/opencode/skills/` |
-| Pi | `~/.pi/agent/skills/` |
-| Cross-agent | `~/.agents/skills/` |
+| Agent | Global folder after install | Start Helix |
+|-------|-----------------------------|-------------|
+| Claude Code | `~/.claude/skills/` + plugin **`helix@helix`** | `/helix` or `/tc-fe-prep`, … |
+| Cursor | `~/.cursor/skills/` | `@helix` or skill **helix** |
+| Codex | `~/.codex/skills/` | skill **helix** |
+| GitHub Copilot | `~/.copilot/skills/` | skill **helix** in chat |
+| Gemini CLI | `~/.gemini/skills/` | `/skills list` → **helix** |
+| Windsurf | `~/.codeium/windsurf/skills/` | `@helix` |
+| Cline | `~/.cline/skills/` | skill **helix** |
+| OpenCode | `~/.config/opencode/skills/` | per tool docs |
+| Pi | `~/.pi/agent/skills/` | per tool docs |
+| Cross-agent | `~/.agents/skills/` | shared alias |
+
+Prompts: [agent-entry.md](https://github.com/Thitic9203/helix/blob/main/references/agent-entry.md)
 
 ---
 
@@ -47,11 +51,20 @@ See [[Installation]] for per-agent steps.
 curl -sL https://raw.githubusercontent.com/Thitic9203/helix/main/scripts/install.sh | bash
 ```
 
-| Agent | What to do after install |
-|-------|---------------------------|
-| Claude Code | `/helix` |
-| Cursor / Windsurf | `@helix` |
-| Copilot / Cline / Gemini / Codex | Use skill **helix** — [agent-entry.md](https://github.com/Thitic9203/helix/blob/main/references/agent-entry.md) |
+**Installer does:** clone `~/.helix/tc-fe-prep`, symlink skills, enable **`helix@helix`** (disable legacy **`helix@local`**), register SessionStart hooks (bootstrap + **auto-update**).
+
+| Agent | After install |
+|-------|----------------|
+| Claude Code | New session → `/helix` |
+| Cursor | **Reload Window** → `@helix` |
+| Copilot / Cline / Gemini / Codex | skill **helix** |
+
+**Health check:**
+
+```bash
+bash ~/.helix/tc-fe-prep/scripts/helix-doctor.sh
+HELIX_DOCTOR_FIX=1 bash ~/.helix/tc-fe-prep/scripts/helix-doctor.sh   # repair
+```
 
 **Team repo (optional):**
 
@@ -78,26 +91,43 @@ Details: [[Commands-Reference]]
 
 ---
 
-## Update
+## Update — auto-update (default)
+
+**You usually do not need to run `git pull`.** After install, Helix checks GitHub `main` for a newer [VERSION](https://github.com/Thitic9203/helix/blob/main/VERSION) when you start a new session (at most every **4 hours**).
+
+| Trigger | Action |
+|---------|--------|
+| New Claude Code / Cursor session | [helix-auto-update.sh](https://github.com/Thitic9203/helix/blob/main/scripts/helix-auto-update.sh) |
+| `git pull` in `~/.helix/tc-fe-prep` | post-merge hook → sync plugin + symlinks |
+
+| Setting | Meaning |
+|---------|---------|
+| `HELIX_AUTO_UPDATE=0` | Turn off auto-update |
+| `HELIX_FORCE_UPDATE=1` | Run check immediately |
+| Log | `~/.helix/auto-update.log` |
+
+**Manual fallback:**
 
 ```bash
-cd ~/.helix/tc-fe-prep && git pull
+HELIX_FORCE_UPDATE=1 bash ~/.helix/tc-fe-prep/scripts/helix-auto-update.sh
 ```
 
-Symlinks pick up changes automatically. Re-run [link-skills.sh](https://github.com/Thitic9203/helix/blob/main/scripts/link-skills.sh) only if you deleted skill folders or added a new Helix skill and use workspace `.github/skills/`.
+**Claude plugin:** use **`helix@helix` only** — not `helix@local` (legacy, auto-disabled).
+
+Full detail: [README — Update](https://github.com/Thitic9203/helix/blob/main/README.md#update-when-a-new-version-ships)
 
 ---
 
 ## Workflow docs (on GitHub)
 
-| Workflow | SKILL.md |
-|----------|----------|
+| Workflow | Source |
+|----------|--------|
 | Router | [helix](https://github.com/Thitic9203/helix/blob/main/skills/helix/SKILL.md) |
-| TC FE | [tc-fe-prep-workflow](https://github.com/Thitic9203/helix/blob/main/skills/tc-fe-prep-workflow/SKILL.md) |
-| TC API | [tc-api-prep-workflow](https://github.com/Thitic9203/helix/blob/main/skills/tc-api-prep-workflow/SKILL.md) |
-| Retest | [retest-bug-workflow](https://github.com/Thitic9203/helix/blob/main/skills/retest-bug-workflow/SKILL.md) |
-| Testing ticket | [testing-ticket-workflow](https://github.com/Thitic9203/helix/blob/main/skills/testing-ticket-workflow/SKILL.md) |
-| Create bug | [create-bug-workflow](https://github.com/Thitic9203/helix/blob/main/skills/create-bug-workflow/SKILL.md) |
+| TC FE | [tc-fe-prep-workflow](https://github.com/Thitic9203/helix/blob/main/skills/deprecated/tc-fe-prep-workflow/WORKFLOW.md) |
+| TC API | [tc-api-prep-workflow](https://github.com/Thitic9203/helix/blob/main/skills/deprecated/tc-api-prep-workflow/WORKFLOW.md) |
+| Retest | [retest-bug-workflow](https://github.com/Thitic9203/helix/blob/main/skills/deprecated/retest-bug-workflow/WORKFLOW.md) |
+| Testing ticket | [testing-ticket-workflow](https://github.com/Thitic9203/helix/blob/main/skills/deprecated/testing-ticket-workflow/WORKFLOW.md) |
+| Create bug | [create-bug-workflow](https://github.com/Thitic9203/helix/blob/main/skills/deprecated/create-bug-workflow/WORKFLOW.md) |
 
 ---
 

@@ -28,13 +28,20 @@ Menu source: [commands/helix.md](https://github.com/Thitic9203/helix/blob/main/c
 
 | Command | Purpose |
 |---------|---------|
-| `/tc-fe-prep` | Manual FE test cases from story AC/EC + coverage/quality review |
-| `/tc-api-prep` | API test cases from spec + Swagger + review |
+| `/tc-fe-prep` | FE manual TC from story AC/EC — coverage + quality review, optional Test Type column, CSV/Excel/Test.md, Jira comment, four-axis final review report |
+| `/tc-api-prep` | API TC from spec + Swagger — coverage review, row ordering (happy path first), CSV/Excel/Test.md, Jira comment |
 | `/retest-bug` | Verify fix, evidence, Jira comment, transition |
 | `/testing-ticket` | Playwright test for one ticket |
 | `/create-bug` | File bugs on Jira or GitHub |
 
-Each command is a thin entry point that loads the matching `skills/*/SKILL.md`.
+Each command is a thin entry point that loads the matching `skills/deprecated/*/WORKFLOW.md`.
+
+**Contributor commands (Claude Code only):**
+
+| Command | Purpose |
+|---------|---------|
+| `/helix-check` | Run `helix-regression-check.sh` before merge |
+| `/helix-release` | Regression check → push to `main` (CI bumps VERSION) |
 
 ---
 
@@ -49,3 +56,15 @@ Invoke by skill name (examples):
 - `create-bug-workflow`
 
 See [[Supported-AI-Agents]] and [agent-entry.md](https://github.com/Thitic9203/helix/blob/main/references/agent-entry.md).
+
+---
+
+## TC prep delivery formats
+
+| Format | When |
+|--------|------|
+| CSV / Excel | Default for spreadsheets and Jira attachments |
+| Jira comment | Markdown table + attachment link (with post-publish review) |
+| Test.md | Optional — agent-native hand-off for Kane CLI / Playwright agents |
+
+Spec: [test-md-format.md](https://github.com/Thitic9203/helix/blob/main/references/test-md-format.md)
